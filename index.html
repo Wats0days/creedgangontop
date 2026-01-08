@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creed Gang | Gothic</title>
+    <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+    
+    <style>
+        /* 1. BACKGROUND CONFIGURATION */
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+            background-color: #000;
+            /* REPLACE 'background.jpg' WITH YOUR FILE NAME */
+            background-image: url('purple nigger.jpg'); 
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* 2. HACKER OVERLAY */
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7); /* Slightly darker for Gothic vibe */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+        }
+
+        /* 3. GOTHIC HANDLE */
+        .handle {
+            font-family: 'UnifrakturMaguntia', serif; /* Applied Gothic Font */
+            color: #00ff41; /* Hacker Green */
+            font-size: 7rem; /* Larger for Gothic detail */
+            text-shadow: 0 0 10px #00ff41, 0 0 20px #000;
+            letter-spacing: 5px;
+            text-align: center;
+            animation: pulse 3s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+        }
+
+        /* 4. SNOW EFFECT CANVAS */
+        #snow-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        /* 5. AUDIO PLAYER STYLING */
+        .audio-container {
+            margin-top: 30px;
+            opacity: 0.2;
+            transition: opacity 0.5s;
+        }
+        .audio-container:hover {
+            opacity: 0.8;
+        }
+
+        /* Custom scrollbar for a cleaner look */
+        ::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body>
+
+    <canvas id="snow-canvas"></canvas>
+
+    <div class="overlay">
+        <div class="handle">Creed Gang</div>
+        
+        <div class="audio-container">
+            <audio controls loop>
+                <source src="Kay-Flock-Is-Ya-Ready-Instrumental-Prod.-By-War.mp3" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+        </div>
+    </div>
+
+    <script>
+        // SNOW EFFECT SCRIPT
+        const canvas = document.getElementById('snow-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height, particles;
+
+        function init() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+            particles = [];
+            for (let i = 0; i < 150; i++) {
+                particles.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    r: Math.random() * 2 + 1, // Smaller "digital" flakes
+                    d: Math.random() * 1
+                });
+            }
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, width, height);
+            ctx.fillStyle = "rgba(0, 255, 65, 0.6)"; // Faint green snow
+            ctx.beginPath();
+            for (let i = 0; i < particles.length; i++) {
+                let p = particles[i];
+                ctx.moveTo(p.x, p.y);
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2, true);
+            }
+            ctx.fill();
+            update();
+        }
+
+        function update() {
+            for (let i = 0; i < particles.length; i++) {
+                let p = particles[i];
+                p.y += Math.cos(p.d) + 1 + p.r / 2;
+                p.x += Math.sin(0) * 1;
+                if (p.y > height) {
+                    particles[i] = { x: Math.random() * width, y: -10, r: p.r, d: p.d };
+                }
+            }
+        }
+
+        window.addEventListener('resize', init);
+        init();
+        setInterval(draw, 33);
+    </script>
+</body>
+</html>
